@@ -63,3 +63,19 @@ No DIRECT and no NEAR-IDENTICAL competitor found in Pass 1. Stopping rule NOT me
 
 ### Pass 2 conclusion
 No DIRECT and no NEAR-IDENTICAL competitor found. Stopping rule NOT met. Still outstanding: snowballing from the five seed papers; full texts of CLOSE-PENDING items (Franklin Open study, multimodal AD/PD Sci Rep study, Aperstein) and Vigneshwaran 2026; two further query variants after the last new finding.
+
+## Pass 3 (2026-11-18)
+| Source | Query set | Query (as run) | Hits | Notes |
+|---|---|---|---|---|
+| Web (extended) | targeted | "Stabilizing MRI-based Parkinson's disease classification across clinical sites using ensemble deep learning" | n/a | Abstract only (ScienceDirect blocked full text). Stacked ensemble vs individual models vs simple averaging ensemble; accuracy 96% primary dataset, 94% on external PPMI; no uncertainty/error-ranking/selective prediction mentioned in abstract. Remains CLOSE-PENDING. Caution: headline external accuracy is far above the 0.67 AUC reported for strictly site-held-out folds in a separate preprint (bioRxiv 2025.11.17.688918v3); cohort composition and leakage control unknown. |
+| Web (extended) | lead | same search, result 239 | n/a | arXiv 2407.17380: multi-cohort PD MRI study using PPMI, NEUROCON and Tao Wu open datasets. Lead for Phase 3 dataset feasibility (possible leave-study-out); access terms and sizes NOT verified. |
+
+### Full-text access status (end of Pass 3)
+Not retrievable by the tool: Franklin Open study (ScienceDirect), multimodal AD/PD Sci Rep study (PMC/Nature), Vigneshwaran 2026 PDF, Aperstein publication page.
+Action available to Bernard (optional): upload the PDFs. Otherwise all claims about these papers remain abstract-level and flagged.
+
+### Proposed bounded close for Phase 1 literature search (for Bernard's approval)
+1. One further pass: snowballing from seed papers (reference lists in retrievable arXiv/PMLR versions; forward citations via web search) and two query variants.
+2. If no DIRECT/NEAR-IDENTICAL item appears, close the search with the hedged claim wording below and move to the Research Gap Analysis.
+3. Full-text confirmation of the CLOSE-PENDING items remains a listed limitation unless PDFs are supplied.
+Hedged claim wording: "In a documented but non-exhaustive search (Passes 1-4, 2026-11-18, web-based, single screener), no study was identified that evaluates ensemble-based uncertainty for error ranking and selective prediction under held-out-site conditions in PD vs HC T1 MRI classification; several studies address neighbouring questions (see Matrix)."
