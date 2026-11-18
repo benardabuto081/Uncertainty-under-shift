@@ -1,0 +1,36 @@
+# --- Restricted data: never commit ---
+data/
+raw_data/
+derived_data/
+*.nii
+*.nii.gz
+*.dcm
+*.mgz
+*.mgh
+*.csv.restricted
+participants*.csv
+metadata*.csv
+
+# --- Model weights and checkpoints (release decision pending) ---
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+checkpoints/
+weights/
+
+# --- Participant-level experiment outputs (aggregate results only are shareable) ---
+experiments/predictions/
+experiments/participant_level/
+
+# --- Environment and tooling ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.env
+.DS_Store
+wandb/
+mlruns/

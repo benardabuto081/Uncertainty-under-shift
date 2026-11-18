@@ -1,0 +1,48 @@
+# Research Decisions Register
+
+Status key: PROPOSED | APPROVED | VERIFIED | OPEN
+
+## DR-001 Revised working research question (APPROVED, 2026-11-18)
+In Parkinson's disease versus healthy-control T1-weighted MRI classification, how does the
+effectiveness of ensemble-based uncertainty measures for identifying incorrect predictions and
+supporting selective prediction differ between held-in-site and held-out-site evaluation, and what
+proportion of held-out-site errors remain confidently predicted with low ensemble disagreement?
+- Replaces the original provisional question (see initial audit below).
+- Remains open to refinement if the full-text literature review gives a substantive reason.
+
+## DR-002 Methodological principles (APPROVED, 2026-11-18)
+1. Pre-specified feasibility gate on task signal before interpreting uncertainty performance.
+2. Held-in and held-out sites evaluated with the SAME trained ensembles; held-in evaluation
+   participants excluded from training.
+3. Report classification performance and error prevalence alongside uncertainty metrics.
+4. Compare predictive entropy, mutual information and max softmax confidence; MI not privileged.
+5. Risk-coverage central; AURC proposed primary outcome; error-detection AUROC and AUPRC
+   complementary. Endpoint hierarchy to be justified in the protocol before results are examined.
+6. Shared confident errors = proportion of errors that are confident with low disagreement,
+   compared held-in vs held-out.
+7. Site-level clustering in statistical inference.
+8. Quantify actual magnitude of site-related shift; do not assume PPMI provides strong shift.
+
+## DR-003 Research gap (OPEN)
+Not established. Interim view: combination appears unaddressed in sources found so far; systematic
+neuroimaging selective-prediction search and remaining full-text checks outstanding.
+
+## DR-004 Dataset (OPEN)
+PPMI provisional. Cohort size, site count and site-by-diagnosis distribution unknown until access.
+Owner is obtaining the Data Use Agreement. No participant data in chat, GitHub or unapproved tools.
+
+## Initial audit findings (2026-11-18)
+- Original primary outcome (delta in MI error-detection AUROC) confounded by differing error rate and
+  class balance between conditions -> replaced by principles above.
+- Original H3 near-tautological (shared errors have low MI by construction) -> reframed in DR-002.6.
+- Task signal for PD vs HC on T1 MRI is weak across sites in the literature -> feasibility gate.
+- Few sites weaken participant-level bootstrap inference -> site-level clustering.
+
+## Bibliographic corrections
+- Vigneshwaran et al. 2026: MIDL 2026 (8th), PMLR 301:1653-1668, published 2026-05-18.
+  https://proceedings.mlr.press/v301/vigneshwaran26a.html (an aggregator lists it as MIDL 2025; unresolved).
+- Wimmer, Bischl, Bothmann: ICLR 2025 SCSL workshop paper, arXiv:2502.09137. Synthetic MNIST only.
+- Souza et al. 2024: IEEE JBHI 28(4):2047-2054; 1880 scans, 41 centres (multi-study, not PPMI alone).
+- Aperstein et al.: arXiv:2509.10348 titled "Multi-pathology Chest X-ray Classification with Rejection
+  Mechanisms"; Scientific Reports status and title UNVERIFIED.
+- Kina & Petersen: arXiv:2609.07922; venue unverified.
