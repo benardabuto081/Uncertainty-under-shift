@@ -46,3 +46,17 @@ Owner is obtaining the Data Use Agreement. No participant data in chat, GitHub o
 - Aperstein et al.: arXiv:2509.10348 titled "Multi-pathology Chest X-ray Classification with Rejection
   Mechanisms"; Scientific Reports status and title UNVERIFIED.
 - Kina & Petersen: arXiv:2609.07922; venue unverified.
+
+## DR-003 UPDATE: Phase 1 closed (APPROVED by Bernard, 2026-11-18)
+Phase 1 search closed after Passes 1-4 with the hedged claim wording in search-log.md. Limitations carried forward:
+non-exhaustive web-based search, single screener, abstract-level reading of several CLOSE-PENDING items
+(Franklin Open 17:100743; multimodal AD/PD Sci Rep study; Vigneshwaran 2026; Aperstein publication status).
+Reopen only if full-text reading shows a NEAR-IDENTICAL competitor.
+
+## DR-005 Working title (PROPOSED, 2026-11-18)
+Replace "When Uncertainty Fails in Medical Imaging" (presupposes the result) with a neutral title, e.g.
+"Does ensemble uncertainty identify errors under site shift? A held-out-site evaluation in Parkinson's disease T1 MRI classification".
+Status: awaiting Bernard's decision.
+
+## DR-006 Hypotheses H1-H3 operationalised (PROPOSED, 2026-11-18)
+See research/phase-02-research-gap/research-gap-analysis.md section 8. Endpoint hierarchy to be fixed in Phase 3 before data inspection.
