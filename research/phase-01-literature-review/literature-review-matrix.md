@@ -113,3 +113,30 @@ Classification: F foundational | C closest competing | S supporting empirical | 
 
 ## Open verification list
 DeGrave; Jabbour; Ovadia; Kurz; Aperstein status; full texts of A2-A6, B1-B3; systematic search protocol and log (databases, queries, dates).
+
+## Addendum v0.2 (2026-11-18): verification updates
+
+Entries below replace the HANDOFF-only entries C6, C7, D1, D2 (all now ABS-level: bibliographic details verified, full text not read).
+
+### C6. DeGrave, Janizek, Lee. AI for radiographic COVID-19 detection selects shortcuts over signal (F, ABS)
+- Nature Machine Intelligence, 31 May 2021, doi 10.1038/s42256-021-00338-7.
+- Explainable-AI analysis of chest-radiograph COVID-19 models; models relied on confounders and failed in new hospitals.
+- Key point for this project: external-data evaluation does not by itself show the model uses medically relevant pathology, since learned shortcuts may not impair performance at new sites.
+- Implication: held-out-site results must not be used to claim absence or presence of shortcut use.
+
+### C7. Jabbour, Fouhey, Kazerooni, Sjoding, Wiens. Deep Learning Applied to Chest X-Rays: Exploiting and Preventing Shortcuts (F, ABS)
+- PMLR 126:750-782, MLHC 2020. Spurious class skew; attributes such as sex and age recoverable from chest X-rays; transfer learning proposed as mitigation.
+
+### D1. Ovadia et al. Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift (F/M, ABS via authors' blog; paper text not read)
+- NeurIPS 2019. Images, text, online advertising and genomics. Uncertainty quality degrades under shift; models can become confidently wrong; deep ensembles most robust; small ensembles (e.g. 5) sufficient.
+- Implication: supports M=5 as a defensible starting ensemble size, as a general non-medical finding only.
+
+### D2. Kurz et al. Uncertainty Estimation in Medical Image Classification: Systematic Review (M, ABS)
+- JMIR Med Inform 10(8):e36427, 2 Aug 2022. PRISMA review; 22 studies analysed in detail (2016-2021); MC Dropout and deep ensembles most frequent.
+- Implication: ensemble uncertainty in medical imaging is not novel; the review predates 2022-2026 work.
+
+### Status of handoff references
+12 of 13 bibliographically verified. Aperstein (Scientific Reports publication) unverified. Full text read: Wimmer only.
+
+### Remaining Phase 1 verification
+Full texts of Vigneshwaran 2026, Souza 2024, Souza 2023, Saqib & Horovitz, and the selective-prediction papers B1-B3; logged systematic search; PPMI DUA text.
