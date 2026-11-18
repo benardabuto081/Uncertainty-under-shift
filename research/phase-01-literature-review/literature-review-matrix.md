@@ -156,3 +156,17 @@ Abstract reports: DL models on T1-weighted and intensity-harmonised T1-weighted 
 1. Expected held-out-site AUROC for this task may be near 0.67; the feasibility gate (DR-002.1) must be calibrated to this realistic range and fixed in the protocol before data are examined.
 2. Two independent external-shift studies (thyroid, endoscopy) report MI or ensemble disagreement not outperforming simpler confidence scores for error ranking or abstention; consistent with DR-002.4.
 3. Reported performance for small PD MRI cohorts varies widely with the split (D5); supports site-level clustered inference and multiple seeds.
+
+## Addendum v0.4 (2026-11-18): search Pass 4
+
+### New entries
+- M1. Leakage-resistant benchmark for multi-site brain connectivity graphs (ABIDE fMRI; PMC13703965) (M, ABS). Nested leave-one-site-out, 871 participants, 17 acquisition sites, locked external cohort; site correction identified as a route by which the held-out site can cross the split. Not our modality or task; template for held-out-site hygiene.
+- M2. Lost in the Folds: When Cross-Validation Is Not a Deep Ensemble for Uncertainty Estimation (arXiv 2605.18329) (M, ABS, PREPRINT). Segmentation. CV-fold ensemble disagreement conflates epistemic uncertainty with data-exposure variability.
+
+### Protocol requirements recorded (to carry into Phase 3, not yet decisions)
+1. Ensemble members: independent deep ensemble (same training set, different seeds/initialisations), not CV-fold models (from M2).
+2. Held-out sites may influence nothing, including model selection, thresholds and any site correction/harmonisation (from M1 and DR-002).
+3. Wimmer et al. caution (shared shortcut -> no disagreement) is the stated motivation for analysing confident low-disagreement errors.
+
+### Gap evidence (competitor's own stated limitation)
+MS-AtroNet (Alzheimer slice classification with evidential uncertainty and abstention) lists scanner and site shift testing and subject-clustered statistical evaluation among outstanding priorities.

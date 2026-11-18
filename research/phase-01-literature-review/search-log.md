@@ -79,3 +79,12 @@ Action available to Bernard (optional): upload the PDFs. Otherwise all claims ab
 2. If no DIRECT/NEAR-IDENTICAL item appears, close the search with the hedged claim wording below and move to the Research Gap Analysis.
 3. Full-text confirmation of the CLOSE-PENDING items remains a listed limitation unless PDFs are supplied.
 Hedged claim wording: "In a documented but non-exhaustive search (Passes 1-4, 2026-11-18, web-based, single screener), no study was identified that evaluates ensemble-based uncertainty for error ranking and selective prediction under held-out-site conditions in PD vs HC T1 MRI classification; several studies address neighbouring questions (see Matrix)."
+
+## Pass 4 (2026-11-18)
+| Source | Query set | Query (as run) | Hits | Notes |
+|---|---|---|---|---|
+| Web (extended) | snowball | "Trust Me, I Know the Way" Wimmer shortcut uncertainty cited medical imaging ensemble epistemic disagreement shortcut 2026 | n/a | No medical-imaging forward citation found. Confirms workshop status (ICLR 2025 SCSL). Third-party summary repeats caveat that all members may share one shortcut (zero disagreement). "Lost in the Folds" (arXiv 2605.18329): CV-fold ensembles conflate epistemic uncertainty with data-exposure variability (segmentation). |
+| Web (extended) | variant 1 | uncertainty unseen scanner site MRI classification abstain referral rejects errors multi-site brain disease classification calibration leave-site-out | n/a | No DIRECT. Methodological: nested leave-one-site-out leakage-resistant benchmark (ABIDE fMRI, 871 participants, 17 sites; PMC13703965). MS-AtroNet lists scanner/site shift testing as an outstanding priority. |
+
+### Pass 4 conclusion
+No DIRECT and no NEAR-IDENTICAL competitor found after four passes. Stopping rule: snowballing from seed papers is only partly complete (reference lists of PMLR/arXiv versions not exhaustively mined; forward citations unavailable through the tool); full texts of CLOSE-PENDING items not read. Search is documented but NOT exhaustive. Closing statement requires Bernard's approval (see PROJECT_STATUS.md).
