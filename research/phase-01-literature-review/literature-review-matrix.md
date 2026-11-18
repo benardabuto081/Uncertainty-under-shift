@@ -140,3 +140,19 @@ Entries below replace the HANDOFF-only entries C6, C7, D1, D2 (all now ABS-level
 
 ### Remaining Phase 1 verification
 Full texts of Vigneshwaran 2026, Souza 2024, Souza 2023, Saqib & Horovitz, and the selective-prediction papers B1-B3; logged systematic search; PPMI DUA text.
+
+## Addendum v0.3 (2026-11-18): corrections and new entries after search Pass 2
+
+### Correction to A5 (Souza et al., JAMIA 2023)
+Abstract reports: DL models on T1-weighted and intensity-harmonised T1-weighted scans classified originating site with 85% accuracy; the log-Jacobian model reached 54%. Disease status and scanner type were significant confounders. Supersedes the earlier "54% for at least one input type" wording.
+
+### New entries
+- A8. Stabilizing MRI-based PD classification across clinical sites using ensemble deep learning (Franklin Open 17:100743, Dec 2026) (C?, ABS). T1/T2 MRI, stacked ensemble over base learners' probability outputs, external validation on PPMI without retraining. Uncertainty/error-ranking not described in the abstract. CLOSE-PENDING; full text required before any novelty statement.
+- A9. Explainable 3D CNNs yield progression-linked saliency in early PD (bioRxiv 2025.11.17.688918v3, PREPRINT) (S, ABS). 249 T1w MRIs from 141 early PD subjects and 185 from 126 controls; five site-stratified folds evaluated only on unseen sites; ensemble accuracy 67.8%, AUC 0.670. Use: benchmark for expected held-out-site discrimination (feasibility gate, Phase 3).
+- D4. Camacho et al. 2023 (NeuroImage: Clinical), explainable PD classification on a multi-centre T1 database (13 studies): holdout AUC 0.87, independent test set (S, ABS).
+- D5. Mehta et al., Mov Disord 2026 supplement abstract: PPMI radiomics, 144 participants; accuracy across random seeds 0.46-0.87 (S, ABS, conference abstract). Use: instability of small-sample PD MRI results.
+
+### Observations feeding later phases (not decisions)
+1. Expected held-out-site AUROC for this task may be near 0.67; the feasibility gate (DR-002.1) must be calibrated to this realistic range and fixed in the protocol before data are examined.
+2. Two independent external-shift studies (thyroid, endoscopy) report MI or ensemble disagreement not outperforming simpler confidence scores for error ranking or abstention; consistent with DR-002.4.
+3. Reported performance for small PD MRI cohorts varies widely with the split (D5); supports site-level clustered inference and multiple seeds.

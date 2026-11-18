@@ -47,3 +47,19 @@ No DIRECT and no NEAR-IDENTICAL competitor found in Pass 1. Stopping rule NOT me
 ## Claim status
 "No direct competitor found" may NOT yet be written in any document. Permitted wording for now:
 "No direct competitor was identified in an initial exploratory search (Pass 1, 2026-11-18); systematic search ongoing."
+
+## Pass 2 (2026-11-18)
+| Source | Query set | Query (as run) | Hits | Notes |
+|---|---|---|---|---|
+| Web (extended) | Q4 | Parkinson's disease T1 MRI deep learning site effects shortcut held-out site generalization 2026 | n/a (top 10) | New CLOSE-PENDING: Franklin Open vol 17, art 100743 (Dec 2026), stacked ensemble for cross-site PD MRI with external PPMI validation. Benchmark: bioRxiv 2025.11.17.688918v3, 3D CNNs on site-stratified folds, unseen-site ensemble accuracy 67.8%, AUC 0.670. Context: Mehta et al. MDS 2026 abstract (PPMI radiomics, accuracy 0.46-0.87 across seeds); Camacho et al. 2023 NeuroImage Clinical (13 studies, holdout AUC 0.87). Souza 2023 JAMIA abstract gives 85% site accuracy for T1 and harmonised T1. |
+| Web (extended) | Q2 | selective classification risk-coverage external hospital multi-site medical imaging uncertainty fails under distribution shift confident errors ensemble | n/a (top 10) | No DIRECT. Thyroid (arXiv 2607.12075): external dataset shift (TN3K), five-member ensemble, MSP and variance rank errors better than MI. Endoscopy (Biomedicines 14(7):1616): recalibration restores calibration not discrimination; selective prediction mitigates residual confident-wrong predictions. Brain-tumour selective prediction: captured 65.5% of oracle-achievable risk reduction. |
+
+### Candidate classification updates after Pass 2
+| Item | Class | Reason |
+|---|---|---|
+| Stabilizing MRI-based PD classification across clinical sites using ensemble deep learning (Franklin Open 17:100743) | CLOSE-PENDING | criteria 1 and 2 (PD MRI, cross-site, ensemble); uncertainty/error-ranking evaluation unknown; full text NOT read |
+| Explainable 3D CNNs, site-stratified folds (bioRxiv 2025.11.17.688918v3) | CONTEXT | held-out-site PD T1 classification; no uncertainty; preprint; benchmark for expected AUROC |
+| Camacho et al. 2023 NeuroImage Clinical | CONTEXT | multi-study PD T1 model with independent test set; no uncertainty evaluation seen |
+
+### Pass 2 conclusion
+No DIRECT and no NEAR-IDENTICAL competitor found. Stopping rule NOT met. Still outstanding: snowballing from the five seed papers; full texts of CLOSE-PENDING items (Franklin Open study, multimodal AD/PD Sci Rep study, Aperstein) and Vigneshwaran 2026; two further query variants after the last new finding.
