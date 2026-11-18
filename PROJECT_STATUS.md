@@ -3,26 +3,28 @@
 Last updated: 2026-11-18
 
 ## Current phase
-Phase 1: Literature Review Matrix (full-text verification in progress)
+Phase 1: Literature Review Matrix (v0.1 drafted; verification in progress)
 
 ## Current milestone
-Complete full-text verification and systematic search of directly competing work; then assess novelty.
+Finish verification (DeGrave, Jabbour, Ovadia, Kurz, Aperstein status), read full texts of closest competitors, run a logged systematic search, then assess novelty.
 
 ## Completed
-- Handoff audit; revised research question approved (DR-001); methodological principles approved (DR-002).
-- Full-text verified: Wimmer et al. Abstract/page-level verified: Vigneshwaran 2026, Souza 2024.
+- Handoff audit; DR-001 (revised question) and DR-002 (methodological principles) approved.
+- First commit with decision register and data-protection .gitignore.
+- Matrix v0.1: Wimmer full text read; other entries at abstract/record level.
 
 ## Current decisions
 See research/decisions/research-decisions.md
 
 ## Outstanding questions
-- Remaining references to verify; Aperstein publication status; Vigneshwaran full text.
-- Systematic search: neuroimaging uncertainty + error detection + selective prediction + site shift.
-- PPMI: DUA review, current access tier of MRI data, cohort and site-by-diagnosis distribution.
+- Unverified references (see matrix, open verification list).
+- Systematic neuroimaging search; Vigneshwaran 2026 full text.
+- PPMI: DUA review, MRI access tier, cohort and site-by-diagnosis distribution.
 
 ## Known risks
-- Weak PD-vs-HC signal across sites; few sites; possibly mild site shift in PPMI.
-- Novelty rests on a combination of ingredients, not on any single one.
+- Weak PD-vs-HC signal across unseen sites; few sites; possibly mild site shift in PPMI.
+- Novelty rests on a combination of ingredients; several competitor entries are abstract-level.
+- Preprocessing (e.g. skull-stripping) can itself create shortcuts.
 
 ## Next milestone
-Literature Review Matrix (Document 1) with novelty assessment. No implementation yet.
+Matrix v1.0 and novelty assessment; then Phase 1 writing drafts. No implementation yet.
