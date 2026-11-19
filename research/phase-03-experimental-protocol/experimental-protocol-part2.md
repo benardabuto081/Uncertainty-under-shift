@@ -1,8 +1,10 @@
-# Experimental Research Protocol (Document 3), PART 2, v0.1 DRAFT FOR REVIEW
+# Experimental Research Protocol (Document 3), PART 2, v0.2 DRAFT FOR FINAL REVIEW
 
-Date: 2026-11-19. NOT APPROVED. NOT FROZEN. Committing this file does not turn any recommendation into a decision.
+Date: 2026-11-19. NOT APPROVED. NOT FROZEN. Committing this file does not turn any recommendation into a decision. Not to be committed until Bernard approves.
 Part 1 v0.2 (approved 2026-11-19) governs design, estimands, inference and the gate. Part 2 covers preprocessing and the shortcut audit, models and ensembles, compute, reproducibility, governance and publication.
 Labels: [APPROVED] decided by Bernard; [RECOMMENDED] proposed, not yet approved; [UNRESOLVED] open; [SIM] set by the Part 1 section 11 simulation. Tool and version names are candidates only; licences, CPU runtimes and versions are NOT verified.
+Revision note (v0.1 to v0.2): exactly three corrections requested by Bernard: (1) simulation sequence in section 18; (2) test T3 in section 18; (3) definitions of M, R, K_in and M_g and the run-count formula in section 17. Nothing else was changed.
+DUA note: the PPMI DUA text was received on 2026-11-19 and is being reviewed separately. Sections 14 and 19 are unchanged in this revision pending Bernard's decision on proposed governance amendments.
 
 ## 14. Governance gates before any data movement [APPROVED instruction: verify the DUA before cloud transfers; PPMI provisional]
 Hard prerequisites (all UNRESOLVED): G-A the DUA and application rules have been read and eligibility of an independent researcher is confirmed; G-B cloud computing or third-party storage (Colab, Google Drive) is confirmed permitted, or an alternative compliant arrangement exists;
@@ -36,10 +38,23 @@ Calibration: none in the primary analysis; temperature scaling fitted on validat
 ## 17. Compute plan [UNRESOLVED; depends on G-B and measurement]
 Resources (Bernard, 2026-11-19): ThinkPad T470s, i5-6300U, 8 GB RAM (WSL about 3.8 GiB), no discrete GPU, about 16 GiB free disk. Google Colab is the intended GPU resource if permitted; GPU model, VRAM and availability are not guaranteed and are recorded per run.
 Local roles: coding, metadata inspection, cohort audit, lightweight preprocessing, statistics, simulations. Colab roles (only if G-B is met): heavy preprocessing and training.
-Run count (formula, no numbers assumed): N_train = K * M * R (outer ensembles) + K * K_in * M_g (gate) + development runs. Per-run time and memory come from the synthetic benchmark in milestone I1; total GPU-hours are then compared with what Colab can supply.
-Storage estimate (my arithmetic, not a PPMI fact): a 256 x 256 x 176 volume at 16-bit is about 23 MB uncompressed; hundreds of compressed volumes plausibly occupy several to about 14 GB, and derivatives multiply that. Compact derived arrays (for example 128 cubed at 16-bit, about 4 MB) are far smaller. A plan (external drive, streaming, or compact arrays) is needed before download [UNRESOLVED].
+Compute variables (each has one meaning; they are not interchangeable):
+- M: number of members in each main ensemble (Part 1 sections 2 and 4, Step 5): networks trained on the same training split with different seeds; one ensemble per outer fold. [UNRESOLVED]
+- K: number of outer folds (site groups). [UNRESOLVED]
+- R: number of replicate outer experiments: independent repetitions of the entire outer evaluation (K ensembles of M members each) with new seeds and, where feasible, new seeded site groupings and held-in assignments (Part 1 section 6, which says "R replicate ensembles").
+  R does not add members to an ensemble and does not apply to the gate. R = 1 means a single outer experiment. [UNRESOLVED] This is a reading of the Part 1 wording for Bernard to confirm; no change to Part 1 is proposed.
+- K_in: number of inner site groups per outer fold in the gate (Part 1 section 10). [SIM]
+- M_g: number of models trained for each inner gate fold. Gate models are separate from main-ensemble members and are never reused as members. If M_g > 1, their mean predicted probability is used for the inner prediction [to be confirmed; Part 1 section 10 does not specify; UNRESOLVED].
+Run-count formula (counts of single-network trainings):
+- N_main = R * K * M
+- N_gate = K * K_in * M_g (the gate runs once per frozen model specification and is NOT multiplied by R)
+- N_dev = development trainings, at most N_cfg configurations, each possibly more than one training
+- N_train = N_main + N_gate + N_dev
+Gate models train on subsets of the development pool, so their per-network cost differs from main members and is measured separately. The member-subsampling analysis (section 16) reuses trained members and adds no trainings.
+Per-network time and memory come from the synthetic benchmark in milestone I1; total GPU-hours are then compared with what Colab can supply.
+Storage estimate (an arithmetic estimate, not a PPMI fact): a 256 x 256 x 176 volume at 16-bit is about 23 MB uncompressed; hundreds of compressed volumes plausibly occupy several to about 14 GB, and derivatives multiply that. Compact derived arrays (for example 128 cubed at 16-bit, about 4 MB) are far smaller. A plan (external drive, streaming, or compact arrays) is needed before download [UNRESOLVED].
 Colab realities: sessions end, GPUs vary. Every run must therefore be resumable (checkpoints at least each epoch), idempotent, and keyed by a configuration hash.
-No silent reductions: any change to K, M, R, K_in, M_g, resolution or architecture is a logged protocol amendment before the freeze. Recommended order of acceptable reductions (a proposal, not approved): first fewer replicate ensembles R, then lower resolution (re-running the audit), then fewer members M (not below a pre-set minimum),
+No silent reductions: any change to K, M, R, K_in, M_g, resolution or architecture is a logged protocol amendment before the freeze. Recommended order of acceptable reductions (a proposal, not approved): first fewer replicate experiments R, then lower resolution (re-running the audit), then fewer members M (not below a pre-set minimum),
 and only last gate cost; K is reduced only if site structure forces it.
 
 ## 18. Reproducibility, tracking and testing [RECOMMENDED]
@@ -47,13 +62,21 @@ Configuration: one file per run (plain text, versioned) holding the seed hierarc
 Environment: Python version and pinned package versions in a lock file; GPU, driver and library versions recorded; note that GPU kernels may be non-deterministic, so determinism is verified on CPU with small synthetic inputs and GPU variability is reported.
 Logging: local structured logs per run with aggregate metrics only; no third-party experiment tracker for anything participant-level. Notebook outputs are cleared before commit; scripts are preferred over notebooks.
 Data manifest: participant lists are private and never committed. The repository holds only aggregate counts and a hash of the manifest; the data-cut date and download date are recorded.
-Required automated tests on synthetic data (written and run by Bernard): T1 no participant appears in both training and any test role within a fold; T2 held-out-site participants' sites are absent from that fold's training and validation sets; T3 each participant has exactly one held-in and one held-out role;
+Required automated tests on synthetic data (written and run by Bernard):
+T1 no participant appears in both training and any test role within a fold; T2 held-out-site participants' sites are absent from that fold's training and validation sets;
+T3 (a) every eligible participant has exactly one held-out-site prediction, and no participant has more than one prediction in either arm; (b) every participant with an eligible held-in assignment (Part 1 section 4, Step 3) has exactly one held-in prediction and exactly one held-out-site prediction and is included in the paired analysis;
+ (c) every participant with no eligible held-in fold has zero held-in predictions and exactly one held-out-site prediction, is flagged as excluded from the paired analysis, and is counted in the reported exclusions; (d) counts reconcile: eligible participants = paired participants + participants without an eligible held-in assignment;
 T4 a(i) never equals the participant's site group; T5 site s keeps at least n_site_min training participants in fold a(i); T6 risk, oracle and capture formulas reproduce hand-computed toy cases; T7 entropy and mutual-information identities (MI >= 0, MI = 0 for one member, binary entropy equivalence);
 T8 identical seed gives identical CPU predictions; T9 a random-label canary returns AUROC near 0.5, and a synthetic site-shortcut scenario shows the expected held-out degradation.
-Milestones before any real data (code is written and run by the investigator): I1 compute benchmark on synthetic tensors; I2 Part 1 section 11 simulation; I3 leakage and metric test suite; then after access and gates: I4 metadata-only cohort audit; I5 preprocessing development; I6 gate; I7 freeze; I8 outer evaluation.
+Simulation sequence [RECOMMENDED]; Part 1 section 11 is unchanged and this paragraph only sequences its execution.
+- Stage S-I (initial simulation): runs on the laptop with synthetic data and no cohort information, using plausible scenario grids for number of sites, site-size imbalance, diagnosis ratios, classifier AUROC, K and other factors of Part 1 section 11. Purpose: assess the candidate inference procedures and the gate under the real pipeline structure, and identify which cohort-audit outputs and minimum precision requirements matter.
+- Stage S-II (cohort-informed simulation): rerun after the permitted metadata-only cohort audit (I4) using site-size and diagnosis patterns taken from the audit, subject to the governance gates G-A to G-D.
+- All final numeric parameters (K, c*, n_site_min, f_val, S_min, delta, equivalence margins, K_in, B, R) and the choice of inference procedure are established from S-II before the protocol freeze. S-I results are provisional guidance only.
+Milestones (code is written and run by the investigator): before any real data: I1 compute benchmark on synthetic tensors; I2a stage S-I simulation; I3 leakage and metric test suite.
+After access and gates: I4 metadata-only cohort audit; I2b stage S-II simulation; I5 preprocessing development; I6 gate (parameters fixed from S-II before it runs); I7 freeze; I8 outer evaluation.
 Public non-restricted MRI samples for pipeline testing without PPMI are possible but their availability and licences are NOT verified.
 
-## 19. Governance and publication conditions [UNRESOLVED; DUA text pending]
+## 19. Governance and publication conditions [UNRESOLVED; DUA review in progress]
 Checklist, all pending the DUA: local download and storage; Colab, Drive or other cloud processing; AI-assisted processing (no participant data in AI chats regardless); sharing aggregate results and derived data; ethics or exemption status; manuscript notification and acknowledgement (public policy describes acknowledgement text with the data-retrieval date and RRID:SCR_006431, and committee notification; to be confirmed against the DUA);
 release of code (proposed MIT, subject to dependency compatibility), configurations and aggregate results; release of trained weights.
 Default positions [RECOMMENDED]: code and configurations are public; participant-level data, predictions and scans are never public; weights are not released unless the DUA explicitly permits and privacy risk is assessed; code release does not imply data access.
@@ -62,6 +85,6 @@ Default positions [RECOMMENDED]: code and configurations are public; participant
 Single dataset and cohort; compute-constrained architecture and resolution; preprocessing choices may encode shortcuts; the audit shows presence not causal use; conditional inference does not capture retraining variability; held-out-site signal may be weak (gate).
 
 ## 21. Status summary
-APPROVED: instructions to verify DUA and cloud permission before transfer, not to assume ensemble size or architecture, and to design around laptop plus Colab while preserving validity.
-RECOMMENDED (not approved): everything labelled [RECOMMENDED] above, including the governance gates G-A to G-D, the audit design, same-split seed ensembles, the order of acceptable compute reductions, and the default positions on release.
-UNRESOLVED: DUA, eligibility, ethics, cloud permission, storage, M, architecture, resolution, preprocessing variant, N_cfg, R, all [SIM] parameters.
+APPROVED: instructions to verify the DUA and cloud permission before transfer, not to assume ensemble size or architecture, and to design around laptop plus Colab while preserving validity.
+RECOMMENDED (not approved): everything labelled [RECOMMENDED] above, including the governance gates G-A to G-D, the audit design, same-split seed ensembles, the simulation sequence, the order of acceptable compute reductions, and the default positions on release.
+UNRESOLVED: eligibility, ethics, cloud permission, storage, M, R, K, K_in, M_g (including how gate models are combined), architecture, resolution, preprocessing variant, N_cfg, all [SIM] parameters.
