@@ -60,3 +60,7 @@ Status: awaiting Bernard's decision.
 
 ## DR-006 Hypotheses H1-H3 operationalised (PROPOSED, 2026-11-18)
 See research/phase-02-research-gap/research-gap-analysis.md section 8. Endpoint hierarchy to be fixed in Phase 3 before data inspection.
+
+## DR-007 PPMI feasibility (OPEN, 2026-11-18)
+Public secondary sources describe a multi-site baseline T1 protocol; feasibility for held-out-site evaluation is NOT established. Go/no-go at the cohort audit using the outputs in
+research/phase-03-experimental-protocol/dataset-feasibility-assessment.md. Dependencies on Bernard: DUA text, independent-researcher eligibility, ethics determination, hardware details.
