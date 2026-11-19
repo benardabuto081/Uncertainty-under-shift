@@ -91,3 +91,27 @@ Gate evaluated by an inner leave-site-out cross-validation within training sites
 ## DR-012 Governance stop condition (PROPOSED)
 No restricted data on Google Colab, Google Drive or any third-party service until the PPMI DUA and any access conditions have been read and cloud use is confirmed permitted.
 Independent-researcher eligibility is NOT established; public FAQ language is ambiguous. If an institutional sponsor is required, compliant options will be presented before any change to arrangements.
+
+# REGISTER REVISION 2026-11-19 (supersedes the DR-005, DR-006, DR-008, DR-009, DR-010, DR-011 and DR-012 entries committed in e04eb19; earlier text kept for history)
+
+## APPROVED BY BERNARD
+- DR-001, DR-002, DR-003: approved (dates as committed, 2026-11-18; date confirmation pending).
+- DR-005 Working title approved 2026-11-19: Does Ensemble Uncertainty Identify Errors Under Site Shift? A Held-Out-Site Evaluation in Parkinson's Disease T1 MRI Classification.
+- DR-006 Hypotheses approved with refinement 2026-11-19: H1-H3 primary, H4 exploratory; H1 separates prevalence-invariant error-detection AUROC from prevalence-sensitive AUPRC (always reported with error prevalence);
+  risk-coverage includes a random-abstention baseline; H2 specifies the exact risk-reduction calculation; H3 thresholds set without held-out outcomes; inference accounts for site clustering; two-sided analysis, pre-specified directions and refutation criteria retained.
+  Addendum 2026-11-19: oracle-normalised G(c) retained and not described as eliminating prevalence differences; G(c), R(c), R_all always reported; c = 0.8 provisional; Holm across D1-D3 at two-sided alpha = 0.05; simulation reflects the actual structure; endpoints, estimands, thresholds, aggregation and inference frozen before outer-fold outcomes.
+- DR-010 (instruction) approved 2026-11-19: do not assume five members or a particular 3D CNN before the cohort audit and compute assessment.
+- Standing instructions approved 2026-11-19: PPMI provisional; verify the DUA before any cloud transfer; keep approved, recommended and unresolved distinct.
+- With approval of Document 3 Part 1 v0.2 on 2026-11-19: DR-011 feasibility gate G1 (global, all-or-nothing, from inner site-grouped cross-validation; numeric parameters [SIM]; descriptive outer reporting after failure);
+  DR-013 single-assignment cross-fitting evaluation structure; DR-014 aggregation rules (within fold-arm ranking, pooled counts); DR-015 conditional-on-fitted-ensembles estimand and inference framework (procedure to be chosen by simulation);
+  DR-016 freeze mechanics (git tag before outer endpoints computed). DR-012 governance stop condition (no restricted data on Colab, Drive or any third-party service until the DUA is read and cloud use is confirmed permitted).
+
+## ACCEPTED CORRECTION (not a research decision)
+- DR-008 In binary classification, predictive entropy of the ensemble mean and maximum softmax confidence of the ensemble mean rank identically.
+
+## PROPOSALS, NOT YET APPROVED
+- DR-009 Score set (u_H, u_MI, u_A, u_MMC) and primary score u_H. Requires Bernard's explicit approval before the protocol freeze.
+
+## UNRESOLVED
+- DR-004 dataset choice; DR-007 PPMI feasibility (go/no-go at cohort audit); DR-010 ensemble size and architecture; K, site grouping, minimum site size, validation fraction, S_min, delta, equivalence margins, K_in, M_g, R, B;
+  inference procedure and Holm p-value mechanics; PPMI eligibility for an independent researcher; ethics determination; cloud permission; storage plan; compute adequacy.
