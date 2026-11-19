@@ -64,3 +64,30 @@ See research/phase-02-research-gap/research-gap-analysis.md section 8. Endpoint 
 ## DR-007 PPMI feasibility (OPEN, 2026-11-18)
 Public secondary sources describe a multi-site baseline T1 protocol; feasibility for held-out-site evaluation is NOT established. Go/no-go at the cohort audit using the outputs in
 research/phase-03-experimental-protocol/dataset-feasibility-assessment.md. Dependencies on Bernard: DUA text, independent-researcher eligibility, ethics determination, hardware details.
+
+## DR-005 UPDATE: Working title APPROVED (Bernard, 2026-11-18)
+Does Ensemble Uncertainty Identify Errors Under Site Shift? A Held-Out-Site Evaluation in Parkinson's Disease T1 MRI Classification.
+
+## DR-006 UPDATE: Hypotheses APPROVED WITH REFINEMENT (Bernard, 2026-11-18)
+H1-H3 primary, H4 exploratory. Refinements: H1 separates error-detection AUROC (prevalence-invariant) from prevalence-sensitive AUPRC, which is always reported with
+error prevalence; risk-coverage includes an explicit random-abstention baseline; H2 specifies the exact risk-reduction calculation; H3 defines confidence and low disagreement
+with thresholds set without held-out-site outcomes; all inference is site-cluster aware. Two-sided analysis, pre-specified directional predictions and explicit refutation
+criteria retained. Endpoint hierarchy and operational definitions frozen in the protocol before outcome analysis. Positive, null and negative results are all acceptable.
+
+## DR-008 Correction of earlier statement on AUROC (ACCEPTED, 2026-11-18)
+The initial audit said error-detection AUROC is confounded by error prevalence. That was inaccurate: AUROC is rank-based and prevalence-invariant. Error-rate dependence applies to
+AUPRC, raw selective risk and AURC. Document 2 H1/H2 wording is superseded (see protocol-change-log.md).
+
+## DR-009 Score set and primary score (PROPOSED)
+In binary classification predictive entropy of the ensemble mean and max softmax confidence of the ensemble mean give identical rankings. Compared scores: total uncertainty
+(predictive entropy), mutual information, expected member entropy, mean per-member confidence. Primary score for H1: predictive entropy.
+
+## DR-010 Ensemble size and architecture not assumed (APPROVED instruction, 2026-11-18)
+Five members and a particular 3D CNN are not fixed. Ensemble size and architecture are decided from the audited data and measured compute, and documented in Part 2.
+
+## DR-011 Feasibility gate design (PROPOSED)
+Gate evaluated by an inner leave-site-out cross-validation within training sites; outer held-out sites untouched until the gate passes. Numeric thresholds only after precision simulation.
+
+## DR-012 Governance stop condition (PROPOSED)
+No restricted data on Google Colab, Google Drive or any third-party service until the PPMI DUA and any access conditions have been read and cloud use is confirmed permitted.
+Independent-researcher eligibility is NOT established; public FAQ language is ambiguous. If an institutional sponsor is required, compliant options will be presented before any change to arrangements.

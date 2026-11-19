@@ -101,3 +101,6 @@ or too few sites; a systematic search later finding a NEAR-IDENTICAL study.
 
 ## 12. Decisions pending
 DR-005 (title); DR-006 (hypotheses); confirmation of scope boundaries above.
+
+## Amendment 2026-11-18 (see protocol-change-log.md)
+Section 8, H1 and H2 operational wording is superseded by Document 3 Part 1 (experimental-protocol.md). Title approved (DR-005). Hypothesis directions unchanged.
