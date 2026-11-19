@@ -31,7 +31,7 @@ A5. Repeated-scan and missing-metadata counts.
 A6. Candidate fold designs (group K-fold over sites) with per-fold participant counts by diagnosis.
 A7. Age and sex balance by diagnosis and by site (descriptive).
 A8. Site-shift magnitude: site-classification performance from images or features, on training-only data.
-These tables are aggregate and shareable outside the investigators own environment only if the DUA permits sharing derived counts (to be checked).
+These tables are aggregate and shareable outside the investigator's own environment only if the DUA permits sharing derived counts (to be checked).
 
 ## 5. Alternatives or complements (UNVERIFIED leads)
 - Leave-study-out using additional open PD cohorts (NEUROCON, Tao Wu named in arXiv 2407.17380): access terms, sizes, protocol comparability unknown.
