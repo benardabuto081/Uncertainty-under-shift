@@ -18,7 +18,7 @@ from .scores import ensemble_scores, error_indicator
 from .learner import ensemble_predict
 
 
-def compute_truth(sc, params, design, members_per_fold, rec, rng, m_truth=10, n_new_sites=60, c=0.8, omega=None):
+def compute_truth(sc, params, design, members_per_fold, rec, rng, m_truth=10, n_new_sites=60, c=0.8, omega=None, return_records=False):
     K = design.K
     mean_size = float(np.mean(params.sizes))
     sc_new = replace(sc, n_sites=n_new_sites, n_total=int(round(mean_size * n_new_sites)))
@@ -73,4 +73,4 @@ def compute_truth(sc, params, design, members_per_fold, rec, rng, m_truth=10, n_
     fold_auc[ok] = conc["out"][ok] / pairs["out"][ok]
     w = (np.ones(K) if omega is None else np.asarray(omega))[ok]
     out["gamma_true_outer"] = float((w / w.sum() * fold_auc[ok]).sum()) if ok.any() else np.nan
-    return out
+    return (out, truth_rec) if return_records else out
