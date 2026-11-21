@@ -115,3 +115,24 @@ Independent-researcher eligibility is NOT established; public FAQ language is am
 ## UNRESOLVED
 - DR-004 dataset choice; DR-007 PPMI feasibility (go/no-go at cohort audit); DR-010 ensemble size and architecture; K, site grouping, minimum site size, validation fraction, S_min, delta, equivalence margins, K_in, M_g, R, B;
   inference procedure and Holm p-value mechanics; PPMI eligibility for an independent researcher; ethics determination; cloud permission; storage plan; compute adequacy.
+
+# REGISTER REVISION 2026-11-19 (b) (supplements the revision of 2026-11-19 above; earlier entries remain for history)
+
+## APPROVED BY BERNARD
+- DR-009 Score set and primary score. Approved; recorded from Bernard's statement of 2026-11-19. Primary score for H1 is predictive entropy of the ensemble mean; comparators are mutual information, expected member entropy and mean per-member confidence.
+- DR-017 Document 3 Part 2 v0.2 approved 2026-11-19, subject to verification checks, which passed. Items labelled [RECOMMENDED] in Part 2 form part of the approved text; items labelled [UNRESOLVED] remain unresolved. The three requested corrections (simulation sequence, test T3, compute variables and run-count formula) are in the approved file.
+- DR-018 Definitions confirmed 2026-11-19. R is the number of independent repetitions of the complete outer evaluation (new seeds and, where feasible, new site groupings and held-in assignments); it does not add ensemble members. M is the number of members per ensemble. The gate is not multiplied by R. The value of R remains unresolved.
+- DR-019 Placement of governance material 2026-11-19. DUA-driven governance and publication material is kept in the separate PPMI Data Governance and Publication Addendum; Part 2 sections 14 and 19 are not revised. The addendum content is PROPOSED, not approved.
+- DR-021 Delegation 2026-11-19. Bernard instructed that work proceeds without waiting for approval unless a decision is critical. Ordinary, reversible methodological and implementation decisions are adopted and recorded without waiting. Decisions on the research question, primary contribution, clinical task, dataset, scope, major design, publication or data release, governance or ethics, and expenditure still require Bernard's approval.
+- Part 1 v0.2 is preserved unchanged.
+
+## ADOPTED UNDER DELEGATED AUTHORITY (reversible before the freeze; Bernard may override)
+- DR-020 Interval-selection criteria of the simulation specification section 8 (coverage at least 0.93 for nominal 95% intervals in every scenario with at least 10 sites and K = 5; Holm type I error at most 0.06 in null scenarios; smallest median width among acceptable procedures) are adopted on 2026-11-19 and fixed before any full-grid run.
+- DR-022 Implementation deviations from the simulation specification: P2 implemented as bootstrap standard error with a t critical value; P6 deferred to a later task (see the implementation notes in the specification).
+
+## PROPOSED, NOT YET APPROVED
+- Contents of the PPMI Data Governance and Publication Addendum (P-1 to P-12).
+
+## UNRESOLVED
+- DR-004 dataset choice; DR-007 PPMI feasibility; DR-010 ensemble size and architecture; value of R; K, site grouping, minimum site size, validation fraction, S_min, delta, equivalence margins, K_in, M_g (and how gate models are combined), B; final inference procedure and Holm p-value mechanics;
+  PPMI committee decision on the application; institutional or ethics determination; cloud permission; storage plan; compute adequacy; whether aggregate outputs may be entered into AI tools.

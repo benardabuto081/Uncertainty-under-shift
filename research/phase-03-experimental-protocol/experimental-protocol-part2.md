@@ -1,10 +1,11 @@
-# Experimental Research Protocol (Document 3), PART 2, v0.2 DRAFT FOR FINAL REVIEW
+# Experimental Research Protocol (Document 3), PART 2, v0.2
 
-Date: 2026-11-19. NOT APPROVED. NOT FROZEN. Committing this file does not turn any recommendation into a decision. Not to be committed until Bernard approves.
+Date: 2026-11-19. Status: APPROVED by Bernard on 2026-11-19 (see register entry DR-017). NOT FROZEN.
 Part 1 v0.2 (approved 2026-11-19) governs design, estimands, inference and the gate. Part 2 covers preprocessing and the shortcut audit, models and ensembles, compute, reproducibility, governance and publication.
 Labels: [APPROVED] decided by Bernard; [RECOMMENDED] proposed, not yet approved; [UNRESOLVED] open; [SIM] set by the Part 1 section 11 simulation. Tool and version names are candidates only; licences, CPU runtimes and versions are NOT verified.
 Revision note (v0.1 to v0.2): exactly three corrections requested by Bernard: (1) simulation sequence in section 18; (2) test T3 in section 18; (3) definitions of M, R, K_in and M_g and the run-count formula in section 17. Nothing else was changed.
-DUA note: the PPMI DUA text was received on 2026-11-19 and is being reviewed separately. Sections 14 and 19 are unchanged in this revision pending Bernard's decision on proposed governance amendments.
+DUA note: the PPMI DUA text was received on 2026-11-19 and is reviewed in the separate PPMI Data Governance and Publication Addendum (ppmi-data-governance-addendum.md). Sections 14 and 19 are unchanged.
+Approval note: Part 2 v0.2 was approved as a document on 2026-11-19 (DR-017). Items labelled [RECOMMENDED] form part of the approved protocol text; items labelled [UNRESOLVED] remain unresolved. Section 21 is to be read accordingly.
 
 ## 14. Governance gates before any data movement [APPROVED instruction: verify the DUA before cloud transfers; PPMI provisional]
 Hard prerequisites (all UNRESOLVED): G-A the DUA and application rules have been read and eligibility of an independent researcher is confirmed; G-B cloud computing or third-party storage (Colab, Google Drive) is confirmed permitted, or an alternative compliant arrangement exists;
@@ -42,7 +43,7 @@ Compute variables (each has one meaning; they are not interchangeable):
 - M: number of members in each main ensemble (Part 1 sections 2 and 4, Step 5): networks trained on the same training split with different seeds; one ensemble per outer fold. [UNRESOLVED]
 - K: number of outer folds (site groups). [UNRESOLVED]
 - R: number of replicate outer experiments: independent repetitions of the entire outer evaluation (K ensembles of M members each) with new seeds and, where feasible, new seeded site groupings and held-in assignments (Part 1 section 6, which says "R replicate ensembles").
-  R does not add members to an ensemble and does not apply to the gate. R = 1 means a single outer experiment. [UNRESOLVED] This is a reading of the Part 1 wording for Bernard to confirm; no change to Part 1 is proposed.
+  R does not add members to an ensemble and does not apply to the gate. R = 1 means a single outer experiment. [APPROVED 2026-11-19: this definition was confirmed by Bernard; the value of R remains UNRESOLVED] No change to Part 1.
 - K_in: number of inner site groups per outer fold in the gate (Part 1 section 10). [SIM]
 - M_g: number of models trained for each inner gate fold. Gate models are separate from main-ensemble members and are never reused as members. If M_g > 1, their mean predicted probability is used for the inner prediction [to be confirmed; Part 1 section 10 does not specify; UNRESOLVED].
 Run-count formula (counts of single-network trainings):
