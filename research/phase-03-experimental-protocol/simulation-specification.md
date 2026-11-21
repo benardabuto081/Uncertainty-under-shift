@@ -62,3 +62,9 @@ Task 20 data generator and design layer with leakage tests T1 to T5 and determin
 
 ## 12. Compute notes
 WSL: 4 logical CPUs, about 3.8 GiB RAM. Use at most 3 worker processes. Outputs are small. Timing from the pilot decides the final grid [SIM].
+
+## Implementation notes (2026-11-19)
+- P2 is implemented as a bootstrap standard error with a t critical value on S - 1 degrees of freedom, not as a nested studentised bootstrap, because the nested version multiplies the cost by the inner replicate count. Reported as P2 in all outputs; its performance is part of the simulation results.
+- P6 (multiplier bootstrap) is deferred to a later task because it requires weighted versions of every estimator. It remains planned for S-I.
+- The oracle accepted-error count uses the discrete form max(0, E - (n - m)) with m = floor(c * n), identical to the Part 1 formula when c * n is an integer and consistent with the Part 1 rounding clause.
+- Estimand code carries each participant's held-in and held-out predictions together in every resample, preserving the pairing required by Part 1 section 9.
