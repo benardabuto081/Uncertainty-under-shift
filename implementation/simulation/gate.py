@@ -13,7 +13,7 @@ import numpy as np
 from scipy.stats import t as t_dist
 
 from .design import group_sites
-from .inference import bootstrap_replicates
+from .inference import bootstrap_replicates, site_resample
 from .learner import LearnerConfig, ensemble_predict, train_ensemble
 from .metrics import auroc_counts
 
@@ -106,13 +106,15 @@ def make_gate_stat(gr):
     return stat
 
 
-def gate_bounds(gr, site, B, rng, alpha=0.05):
+def gate_bounds(gr, site, B, rng, alpha=0.05, extended=False):
     """One-sided lower (1 - alpha) bounds by P1 (percentile), P2 (bootstrap SE, t), P3 (delete-one-site jackknife, t)."""
     stat = make_gate_stat(gr)
     theta, fold_auc = gate_statistic(gr)
     out = {"theta": theta, "fold_auc": fold_auc, "S_eval": int(np.unique(gr.gsite).size)}
     if not np.isfinite(theta) or out["S_eval"] < 3:
         out.update({"L_P1": np.nan, "L_P2": np.nan, "L_P3": np.nan})
+        if extended:
+            out.update({"L_P1b": np.nan, "L_P2b": np.nan})
         return out
     reps = bootstrap_replicates(stat, site, B, rng)
     r = reps[np.isfinite(reps)]
@@ -128,4 +130,9 @@ def gate_bounds(gr, site, B, rng, alpha=0.05):
         out["L_P3"] = float(theta - crit * se)
     else:
         out["L_P3"] = np.nan
+    if extended:  # whole-site resampling variants, drawn after the standard ones
+        rb = bootstrap_replicates(stat, site, B, rng, resampler=site_resample)
+        rb = rb[np.isfinite(rb)]
+        out["L_P1b"] = float(np.quantile(rb, alpha)) if rb.size >= 20 else np.nan
+        out["L_P2b"] = float(theta - crit * np.std(rb, ddof=1)) if rb.size >= 20 else np.nan
     return out

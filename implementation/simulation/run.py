@@ -22,12 +22,13 @@ def main(argv=None):
     ap.add_argument("--reps", type=int, default=5)
     ap.add_argument("--B", type=int, default=500)
     ap.add_argument("--M", type=int, default=5)
+    ap.add_argument("--extended", action="store_true", help="also compute site-only resampling procedures P1b and P2b")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--base-seed", type=int, default=20261119)
     ap.add_argument("--out", default="experiments/results/pilot.csv")
     a = ap.parse_args(argv)
     grid = core_scenarios() if a.set == "core" else build_grid()
-    rc = RunConfig(B=a.B, M=a.M)
+    rc = RunConfig(B=a.B, M=a.M, extended=a.extended)
     if a.timing:
         idx = 35 if a.set == "grid" else 6
         print("scenario", idx, grid[idx].name)

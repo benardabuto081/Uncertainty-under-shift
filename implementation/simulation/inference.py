@@ -53,14 +53,23 @@ def two_stage_resample(rng, site):
     return np.concatenate(parts)
 
 
+def site_resample(rng, site):
+    """Resample whole sites with replacement and keep every participant of each drawn site (no within-site resampling)."""
+    sites = np.unique(site)
+    members = {s: np.flatnonzero(site == s) for s in sites}
+    drawn = rng.choice(sites, size=sites.size, replace=True)
+    return np.concatenate([members[s] for s in drawn])
+
+
 def _finite(a):
     a = np.asarray(a, dtype=float)
     return a[np.isfinite(a)]
 
 
-def bootstrap_replicates(stat_fn, site, B, rng):
-    """stat_fn(idx) -> float. Returns B replicates of the statistic under two-stage site resampling."""
-    return np.array([stat_fn(two_stage_resample(rng, site)) for _ in range(B)], dtype=float)
+def bootstrap_replicates(stat_fn, site, B, rng, resampler=None):
+    """stat_fn(idx) -> float. Returns B replicates of the statistic; default resampler is the two-stage site-then-participant scheme."""
+    draw = two_stage_resample if resampler is None else resampler
+    return np.array([stat_fn(draw(rng, site)) for _ in range(B)], dtype=float)
 
 
 def p1_percentile(theta_hat, reps, alpha=0.05):

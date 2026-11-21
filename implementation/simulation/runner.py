@@ -23,6 +23,7 @@ from .procedures import all_procedures
 from .truth import compute_truth
 
 PROCS = ("P1", "P2", "P3")
+PROCS_EXT = ("P1", "P1b", "P2", "P2b", "P3")
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,7 @@ class RunConfig:
     c: float = 0.8
     m_truth: int = 10
     n_new_sites: int = 60
+    extended: bool = False   # add site-only resampling procedures P1b, P2b
     learner: LearnerConfig = field(default_factory=LearnerConfig)
 
 
@@ -66,10 +68,10 @@ def run_replicate(sc: Scenario, sc_index: int, rep: int, base_seed: int, rc: Run
     timing["t_pipeline"] = time.perf_counter() - t0
     t0 = time.perf_counter()
     gr = build_gate_records(x, y, site, design, rc.K_in, rc.M_g, gate_seed, rc.learner, rc.f_val)
-    gb = gate_bounds(gr, site, rc.B, np.random.default_rng(kids[5]), alpha=0.05)
+    gb = gate_bounds(gr, site, rc.B, np.random.default_rng(kids[5]), alpha=0.05, extended=rc.extended)
     timing["t_gate"] = time.perf_counter() - t0
     t0 = time.perf_counter()
-    theta, intervals = all_procedures(rec, rc.B, rng_boot, rc.c)
+    theta, intervals = all_procedures(rec, rc.B, rng_boot, rc.c, extended=rc.extended)
     timing["t_infer"] = time.perf_counter() - t0
     t0 = time.perf_counter()
     truth = compute_truth(sc, params, design, members, rec, rng_truth, rc.m_truth, rc.n_new_sites, rc.c, omega=gr.omega)
@@ -89,7 +91,7 @@ def run_replicate(sc: Scenario, sc_index: int, rep: int, base_seed: int, rc: Run
     row["gamma_true_outer"] = truth["gamma_true_outer"]
     row["gate_theta"] = gb["theta"]
     row["gate_S_eval"] = gb["S_eval"]
-    for p in PROCS:
+    for p in (PROCS_EXT if rc.extended else PROCS):
         row[f"gate_L_{p}"] = gb[f"L_{p}"]
         pv = [intervals[k][p]["p"] for k in ESTIMAND_KEYS]
         adj = holm_adjust(pv)

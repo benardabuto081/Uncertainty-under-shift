@@ -7,7 +7,12 @@ import os
 import numpy as np
 import pandas as pd
 
-PROCS = ("P1", "P2", "P3")
+ALL_PROCS = ("P1", "P1b", "P2", "P2b", "P3")
+
+
+def _procs(df):
+    """Procedures present in the results file (older files have P1 to P3 only)."""
+    return tuple(p for p in ALL_PROCS if f"{p}_D1_cover" in df.columns)
 EST = ("D1", "D2", "D3")
 
 
@@ -21,7 +26,7 @@ def coverage_table(df, by="sc_name"):
     for name, g in df.groupby(by):
         for k in EST:
             bias = (g[f"theta_{k}"] - g[f"truth_{k}"]).mean()
-            for p in PROCS:
+            for p in _procs(df):
                 cov = g[f"{p}_{k}_cover"].dropna()
                 width = (g[f"{p}_{k}_hi"] - g[f"{p}_{k}_lo"]).dropna()
                 rows.append({by: name, "estimand": k, "procedure": p, "n_valid": int(cov.size), "coverage": cov.mean() if cov.size else np.nan,
@@ -34,7 +39,7 @@ def holm_table(df, by="sc_name", alpha=0.05):
     """T-B: rejection rate of the Holm family per estimand and procedure (type I error in null scenarios, power otherwise)."""
     rows = []
     for name, g in df.groupby(by):
-        for p in PROCS:
+        for p in _procs(df):
             for k in EST:
                 adj = g[f"{p}_{k}_holm"].dropna()
                 rows.append({by: name, "procedure": p, "estimand": k, "n_valid": int(adj.size),
@@ -47,7 +52,7 @@ def gate_table(df, deltas=(0.0, 0.05, 0.10), by="sc_name"):
     """T-D: gate statistic versus the true held-out AUROC of the outer ensembles, and pass rates for several delta values."""
     rows = []
     for name, g in df.groupby(by):
-        for p in PROCS:
+        for p in _procs(df):
             lb = g[f"gate_L_{p}"]
             for d in deltas:
                 valid = lb.notna()
