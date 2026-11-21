@@ -136,3 +136,6 @@ Independent-researcher eligibility is NOT established; public FAQ language is am
 ## UNRESOLVED
 - DR-004 dataset choice; DR-007 PPMI feasibility; DR-010 ensemble size and architecture; value of R; K, site grouping, minimum site size, validation fraction, S_min, delta, equivalence margins, K_in, M_g (and how gate models are combined), B; final inference procedure and Holm p-value mechanics;
   PPMI committee decision on the application; institutional or ethics determination; cloud permission; storage plan; compute adequacy; whether aggregate outputs may be entered into AI tools.
+
+## ADOPTED UNDER DELEGATED AUTHORITY, 2026-11-19 (c) (reversible before the freeze; Bernard may override)
+- DR-023 Stage S-I run plan: 12-scenario core design (four shift levels including an added extreme level), 100 replicates per scenario at B = 300 first, extendable to 200; 72-scenario grid not run. Reason: measured cost of about 5.6 s per replicate on the project laptop made the full grid infeasible. Recorded in the amendment of 2026-11-19 in simulation-specification.md.

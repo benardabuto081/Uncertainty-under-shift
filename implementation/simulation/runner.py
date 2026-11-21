@@ -165,3 +165,23 @@ def write_run_config(path, rc: RunConfig, scenarios, indices, n_rep, base_seed, 
             "scenarios": {int(i): asdict(scenarios[i]) for i in indices}}
     with open(path, "w") as fh:
         json.dump(info, fh, indent=2, default=str)
+
+
+def core_scenarios():
+    """12-scenario fractional core design for the S-I main run (specification amendment of 2026-11-19).
+
+    Levels: null (no site structure), moderate, strong, extreme. Each level has three scenarios; each S in (10, 20, 40) appears four times.
+    """
+    levels = {"null": (0.0, 0.0, 0.0), "moderate": (0.5, 1.0, 0.3), "strong": (1.0, 1.5, 0.3), "extreme": (1.5, 2.0, 0.3)}
+    design = [
+        ("null", 10, 400, 1.2, 0.60), ("null", 20, 800, 0.5, 0.70), ("null", 40, 800, 1.2, 0.60),
+        ("moderate", 10, 800, 0.5, 0.70), ("moderate", 20, 400, 1.2, 0.60), ("moderate", 40, 400, 0.5, 0.70),
+        ("strong", 10, 400, 0.5, 0.70), ("strong", 20, 800, 1.2, 0.60), ("strong", 40, 800, 0.5, 0.60),
+        ("extreme", 20, 400, 0.5, 0.70), ("extreme", 40, 800, 1.2, 0.70), ("extreme", 10, 800, 1.2, 0.60),
+    ]
+    out = []
+    for level, S, N, sigma, target in design:
+        ps, fs, ss = levels[level]
+        out.append(Scenario(name=f"core_S{S}_N{N}_sig{sigma}_auc{target}_{level}", n_sites=S, n_total=N, size_sigma=sigma,
+                            target_auroc=target, prev_sigma=ps, fingerprint_sd=fs, site_signal_sd=ss))
+    return out

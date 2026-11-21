@@ -68,3 +68,10 @@ WSL: 4 logical CPUs, about 3.8 GiB RAM. Use at most 3 worker processes. Outputs 
 - P6 (multiplier bootstrap) is deferred to a later task because it requires weighted versions of every estimator. It remains planned for S-I.
 - The oracle accepted-error count uses the discrete form max(0, E - (n - m)) with m = floor(c * n), identical to the Part 1 formula when c * n is an integer and consistent with the Part 1 rounding clause.
 - Estimand code carries each participant's held-in and held-out predictions together in every resample, preserving the pairing required by Part 1 section 9.
+
+## Amendment 2026-11-19: S-I run plan after timing and pilot (adopted under delegated authority; reversible before the freeze)
+- Measured cost on the project laptop: about 5.6 s per replicate at B = 200 (scenario S = 20, N = 400): pipeline 1.45 s, gate 2.62 s, inference 1.46 s, truth 0.08 s. The 72-scenario grid at 100 replicates per cell was estimated at about 11 h on one worker and is not run.
+- Pilot (3 scenarios, 5 replicates each, B = 200) is a smoke test and is not interpreted. Preliminary observations, not findings: D2 intervals are very wide (about 0.4 to 0.8) relative to true D2 (about 0.04 to 0.08); the strong level yields a true D1 of about 0.05.
+- Core design replaces the grid for the main S-I run: 12 scenarios (4 shift levels x 3 scenarios, balanced over S in {10, 20, 40}), with an added "extreme" level (prev_sigma 1.5, fingerprint_sd 2.0, site_signal_sd 0.3) so that a true D1 near 0.10 can be reached. The 72-scenario grid builder is kept and unchanged.
+- First pass: 100 replicates per scenario, B = 300, three workers with one thread each; extend to 200 replicates by resuming the same run with the same seed, B and configuration.
+- Interval-selection criteria of section 8 are unchanged and apply to the scenarios actually run. Outputs T-A, T-B, T-D are produced by summarise.py; T-C, T-E, T-F, T-G follow in later passes. P6 and the M_sim sub-study remain planned.
