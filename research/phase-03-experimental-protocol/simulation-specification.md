@@ -81,3 +81,10 @@ WSL: 4 logical CPUs, about 3.8 GiB RAM. Use at most 3 worker processes. Outputs 
 - The H2 endpoint study (separate output file) compares capture at coverage 0.5, 0.7, 0.8, 0.9 and an area-based capture, using the selection rule recorded as DR-024.
 - Extension plan: after the 100-replicate pass, extend to 1000 replicates per scenario (same seed, B and configuration; resumable). Output T-C (bias), T-E (conditional versus marginal coverage), T-F (mutual-information bias versus simulation ensemble size) and T-G (precision requirements for site counts and held-out errors) follow in later passes. P6 (multiplier bootstrap) remains planned.
 - Interpretation limit: all coverage statements are relative to the conditional truth of the fitted simulation ensembles and to the generative model, and are provisional until the cohort-informed Stage S-II.
+
+## First-pass results note, 2026-11-19 (screening, not final)
+- Core run, extended, 100 replicates per scenario x 12 scenarios, B = 300, simulation ensemble size 5, K = 5. Verdict report in experiments/results/core_ext_verdict.txt (not committed).
+- Screening against coverage 0.93: P1b eliminated; P1, P2, P2b, P3 carried on. Null family-wise error (Holm, pooled): P1 0.003, P1b 0.053, P2 0.003, P2b 0.043, P3 0.057.
+- Power observation: with N between 400 and 800 and 10 to 40 sites, Holm detected true D1 of about 0.06 in 12 to 14% of replicates and about 0.09 in about 21% (P2b, P3); the two-stage procedures detected 2 to 12%. Larger-N scenarios are needed to find the sample size at which the study can detect effects of this size.
+- Endpoint study (100 replicates per scenario, 6 strong and extreme scenarios): area-based capture had the smallest relative width and the highest sign detection; see DR-030.
+- Generator limitation: the true D3 is slightly negative in shifted scenarios because members disagree more at unfamiliar sites; the generator does not represent a shared deterministic shortcut, so H3 power cannot be assessed yet.
