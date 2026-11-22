@@ -11,3 +11,8 @@
 - Added fold-arm aggregation rules (rank and threshold within fold-arm; pool counts), conditional-on-fitted-ensembles estimand scope, inference candidate list with simulation-based selection, global all-or-nothing gate G1, outcome-blind freeze mechanics.
 - Clarified G(c): reported with R(c) and R_all; the normalisation does not remove prevalence differences.
 - Score set and primary score (DR-009) remain a recommendation. Fixed a bracket typo in the H3 sensitivity grid.
+
+## 2026-11-19 (b) (synthetic simulation stage; no real data inspected)
+- Added candidate interval procedures P1b and P2b to the simulation (whole-site resampling). Not a change to an approved procedure; the procedure set was a candidate list (Part 1 section 9).
+- Opened an endpoint study for H2 (coverage levels and area-based capture) on synthetic data under the selection rule in DR-024. The approved H2 definition with c = 0.8 stands until a change is logged here with its rationale; no real-data outcome has been seen.
+- Simulation run plan changed from the 72-scenario grid to a 12-scenario core design with an added extreme shift level (see simulation-specification.md amendments).
