@@ -11,13 +11,15 @@ import time
 
 import numpy as np
 
-from .runner import RunConfig, build_grid, core_scenarios, run_grid, run_replicate, write_run_config
+from .runner import (RunConfig, build_grid, core_scenarios, power_scenarios, run_grid, run_replicate, shortcut_scenarios,
+                     write_run_config)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--timing", action="store_true", help="time a few replicates of one scenario and extrapolate")
-    ap.add_argument("--set", choices=("grid", "core"), default="grid", help="72-scenario grid or the 12-scenario core design")
+    ap.add_argument("--set", choices=("grid", "core", "power", "shortcut"), default="grid",
+                    help="72-scenario grid, the 12-scenario core design, the 5-scenario larger-N power set, or the 4-scenario shared-shortcut set")
     ap.add_argument("--indices", type=int, nargs="*", default=None, help="scenario indices within the chosen set")
     ap.add_argument("--reps", type=int, default=5)
     ap.add_argument("--B", type=int, default=500)
@@ -27,7 +29,7 @@ def main(argv=None):
     ap.add_argument("--base-seed", type=int, default=20261119)
     ap.add_argument("--out", default="experiments/results/pilot.csv")
     a = ap.parse_args(argv)
-    grid = core_scenarios() if a.set == "core" else build_grid()
+    grid = {"core": core_scenarios, "power": power_scenarios, "shortcut": shortcut_scenarios, "grid": build_grid}[a.set]()
     rc = RunConfig(B=a.B, M=a.M, extended=a.extended)
     if a.timing:
         idx = 35 if a.set == "grid" else 6

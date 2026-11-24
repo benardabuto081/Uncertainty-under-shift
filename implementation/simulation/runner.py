@@ -124,7 +124,8 @@ def run_grid(scenarios, indices, n_rep, out_csv, rc: RunConfig, base_seed=202611
     """Run (scenario, replicate) tasks, appending one CSV row per replicate; completed tasks are skipped, so a run can be resumed."""
     os.makedirs(os.path.dirname(out_csv) or ".", exist_ok=True)
     done, header = _done_keys(out_csv)
-    tasks = [(asdict(scenarios[i]), i, r, base_seed, rc) for i in indices for r in range(n_rep) if (i, r) not in done]
+    # replicate-first order: every scenario advances together, so an interrupted run has balanced replicate counts
+    tasks = [(asdict(scenarios[i]), i, r, base_seed, rc) for r in range(n_rep) for i in indices if (i, r) not in done]
     if not tasks:
         return 0
     if workers > 1:
@@ -186,4 +187,25 @@ def core_scenarios():
         ps, fs, ss = levels[level]
         out.append(Scenario(name=f"core_S{S}_N{N}_sig{sigma}_auc{target}_{level}", n_sites=S, n_total=N, size_sigma=sigma,
                             target_auroc=target, prev_sigma=ps, fingerprint_sd=fs, site_signal_sd=ss))
+    return out
+
+
+def power_scenarios():
+    """Larger-N scenarios to find the sample size at which D1 and D2 become detectable (S = 40 sites)."""
+    levels = {"null": (0.0, 0.0, 0.0), "strong": (1.0, 1.5, 0.3), "extreme": (1.5, 2.0, 0.3)}
+    design = [("null", 1600), ("strong", 1600), ("extreme", 1600), ("strong", 3200), ("extreme", 3200)]
+    out = []
+    for level, N in design:
+        ps, fs, ss = levels[level]
+        out.append(Scenario(name=f"power_S40_N{N}_sig0.5_auc0.7_{level}", n_sites=40, n_total=N, size_sigma=0.5, target_auroc=0.70,
+                            prev_sigma=ps, fingerprint_sd=fs, site_signal_sd=ss))
+    return out
+
+
+def shortcut_scenarios():
+    """Shared-shortcut scenarios: a feature block whose relation to the class has a site-specific sign, learnable by every ensemble member."""
+    out = []
+    for S, strength in ((20, 1.5), (40, 1.5), (20, 3.0), (40, 3.0)):
+        out.append(Scenario(name=f"shortcut_S{S}_N800_str{strength}_shortcut", n_sites=S, n_total=800, size_sigma=0.5, target_auroc=0.65,
+                            prev_sigma=0.3, fingerprint_sd=2.0, site_signal_sd=0.3, shortcut_strength=strength, shortcut_flip_prob=0.3))
     return out

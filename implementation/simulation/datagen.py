@@ -22,6 +22,9 @@ class Scenario:
     target_auroc: float = 0.70       # AUROC of the ideal linear rule on signal dims, no site shift
     site_signal_sd: float = 0.3      # site shift on signal dims
     fingerprint_sd: float = 1.0      # site fingerprint magnitude
+    shortcut_strength: float = 0.0   # 0 = off. Adds d_shortcut features whose relation to the class has a site-specific sign
+    shortcut_flip_prob: float = 0.3  # probability that a site has the opposite sign
+    d_shortcut: int = 2
 
     @property
     def delta(self) -> float:
@@ -35,6 +38,7 @@ class SiteParams:
     prevalence: np.ndarray
     fingerprint: np.ndarray
     signal_shift: np.ndarray
+    shortcut_sign: np.ndarray | None = None
 
 
 def draw_site_params(rng: np.random.Generator, sc: Scenario) -> SiteParams:
@@ -43,7 +47,10 @@ def draw_site_params(rng: np.random.Generator, sc: Scenario) -> SiteParams:
     prev = expit(logit(sc.base_pd_fraction) + sc.prev_sigma * rng.standard_normal(sc.n_sites))
     fingerprint = sc.fingerprint_sd * rng.standard_normal((sc.n_sites, sc.d_fingerprint))
     shift = sc.site_signal_sd * rng.standard_normal((sc.n_sites, sc.d_signal))
-    return SiteParams(sizes, prev, fingerprint, shift)
+    sign = None
+    if sc.shortcut_strength > 0:  # extra random draws ONLY when the shortcut is on, so existing scenarios keep their random stream
+        sign = np.where(rng.random(sc.n_sites) < sc.shortcut_flip_prob, -1.0, 1.0)
+    return SiteParams(sizes, prev, fingerprint, shift, sign)
 
 
 def draw_participants(rng: np.random.Generator, sc: Scenario, params: SiteParams, site_idx: np.ndarray):
@@ -53,7 +60,12 @@ def draw_participants(rng: np.random.Generator, sc: Scenario, params: SiteParams
     signal = ((2 * y - 1) * sc.delta / 2.0)[:, None] + params.signal_shift[site_idx] \
         + rng.standard_normal((n, sc.d_signal))
     fp = params.fingerprint[site_idx] + rng.standard_normal((n, sc.d_fingerprint))
-    return np.hstack([signal, fp]), y
+    blocks = [signal, fp]
+    if sc.shortcut_strength > 0:
+        z = params.shortcut_sign[site_idx][:, None] * sc.shortcut_strength * (2 * y - 1)[:, None] \
+            + 0.5 * rng.standard_normal((n, sc.d_shortcut))
+        blocks.append(z)
+    return np.hstack(blocks), y
 
 
 def make_dataset(rng: np.random.Generator, sc: Scenario):
