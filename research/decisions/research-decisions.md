@@ -152,3 +152,18 @@ Independent-researcher eligibility is NOT established; public FAQ language is am
 
 ## PROPOSED, AWAITING BERNARD'S APPROVAL (does not block other work)
 - DR-030 H2 primary endpoint: area-based capture (G_aurc) in place of G(0.8). Evidence from the first-pass endpoint study (6 strong and extreme scenarios, 100 replicates each; interval from a conservative two-stage percentile bootstrap): median width relative to true effect 2.3 for G_aurc, 2.6 for G(0.5), 5.0 for G(0.7), 5.7 for G(0.8), 7.0 for G(0.9); sign detection 0.23 for G_aurc versus 0.06 for G(0.8); no cell clearly below 0.93. This changes the type of the primary endpoint, so it requires approval. Until approved, G(0.8) remains the approved primary estimand and G_aurc and G(0.5) are secondary. No change is made to the protocol until approved.
+
+# REGISTER REVISION 2026-11-23 (PPMI access)
+
+## FACT RECORDED
+- DR-031 PPMI data access approved by the PPMI committee (notification received 2026-11-23; account established). Gate G-A (DUA read and eligibility) is met. The approval followed an application naming the Open University of Kenya as the institution (student affiliation); the project itself is independent research without institutional sponsorship.
+- Gates G-B (cloud compute), G-C (institutional or ethics determination) and G-D (storage plan) remain unresolved. No PPMI data are downloaded, stored or processed until G-C has an answer and the safeguards below are in place. Credentials and login links are not recorded in this repository.
+
+## ADOPTED AS INTERIM OPERATING RULES (compliance-protective; Bernard may override)
+- DR-032 Until PPMI replies in writing, the proposed addendum rules P-1 to P-12 are followed in practice: no participant-level data and no PPMI-derived outputs, including aggregate counts and metrics, are entered into any AI tool; no PPMI data on Colab, Google Drive or any third-party platform; full-disk encryption before any PPMI file is stored locally. Formal approval of the addendum text remains Bernard's decision.
+
+## ACTIONS OPEN
+- Written determination from the institution on whether review, exemption or notification is needed (G-C).
+- Confirmation that full-disk encryption is on for the laptop (addendum P-11).
+- Written PPMI answers to the four questions drafted on 2026-11-23: cloud compute; aggregate outputs and AI tools; sharing outputs and models; format of derived outputs.
+- Portal documentation review: accessible data categories, site and cohort field names, data version label, MRI download method and series naming, defacing status.
