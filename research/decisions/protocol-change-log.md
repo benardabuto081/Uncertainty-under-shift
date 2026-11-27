@@ -16,3 +16,8 @@
 - Added candidate interval procedures P1b and P2b to the simulation (whole-site resampling). Not a change to an approved procedure; the procedure set was a candidate list (Part 1 section 9).
 - Opened an endpoint study for H2 (coverage levels and area-based capture) on synthetic data under the selection rule in DR-024. The approved H2 definition with c = 0.8 stands until a change is logged here with its rationale; no real-data outcome has been seen.
 - Simulation run plan changed from the 72-scenario grid to a 12-scenario core design with an added extreme shift level (see simulation-specification.md amendments).
+
+## Change log entry (synthetic stage; no real data inspected)
+- H2 primary estimand changed from G(0.8) to area-based capture G_AURC (see DR-040). G(0.8) and G(0.5) are secondary. Reason: precision and sign detection in synthetic data. Hypothesis direction, Holm family and two-sided testing are unchanged.
+- Interval procedure for primary inference set to P2 with P3 as sensitivity (DR-039).
+- Gate level and delta to be set at the cohort-informed stage (DR-041).

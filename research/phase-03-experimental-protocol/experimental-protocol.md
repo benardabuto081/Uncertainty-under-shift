@@ -131,3 +131,8 @@ no assumed ensemble size or architecture; PPMI provisional; verify DUA before cl
 RECOMMENDED (not approved): score set and primary score u_H (DR-009); cohort definition details (section 3); predicted-class threshold 0.5.
 UNRESOLVED: K and site grouping; n_site_min; f_val; S_min; delta; equivalence margins; K_in and M_g; R; B; ensemble size and architecture; chosen inference procedure and Holm p-value mechanics;
 PPMI eligibility for an independent researcher; ethics determination; cloud permission; cohort counts; compute adequacy.
+
+## Amendment (synthetic stage, before any real-data analysis; see DR-039 to DR-041)
+- Section 7, H2: the primary estimand is D2 = G_AURC(held-in) - G_AURC(held-out), with G_AURC = (R_all - AURC) / (R_all - AURC_oracle). AURC is the mean selective risk over all coverage levels; for each fold-arm, participants are ordered by increasing uncertainty with seeded random tie-breaking, and the oracle orders correct predictions before errors; fold-arm values are pooled weighted by fold-arm size. G(0.8) and G(0.5) are secondary. Prediction D2 > 0 and the Holm family D1 to D3 are unchanged.
+- Section 9: the interval procedure for primary inference is P2; P3 is a sensitivity analysis.
+- Section 10: the one-sided level of the gate bound and delta are set from the cohort-informed simulation; the 95% level and delta = 0.05 are provisional.

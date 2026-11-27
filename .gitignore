@@ -34,3 +34,7 @@ venv/
 .DS_Store
 wandb/
 mlruns/
+
+# --- Simulation outputs (large, reproducible from seeds and configuration; summaries are committed separately) ---
+experiments/results/*.csv
+experiments/results/*.log
