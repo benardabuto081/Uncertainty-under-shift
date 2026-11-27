@@ -1,26 +1,26 @@
 # Project Status
 
-Last updated: 2026-11-23
+Last updated: see git history
 
 ## Current phase
-Phase 3: Experimental Research Protocol. Part 1 v0.2 and Part 2 v0.2 approved (not frozen). PPMI data access approved 2026-11-23; no data downloaded.
+Phase 3: Experimental Research Protocol. Part 1 v0.2 and Part 2 v0.2 approved (not frozen). PPMI data access approved; no data downloaded.
 
 ## Current milestone
-Governance before data: institutional or ethics determination (G-C), disk encryption (addendum P-11), written PPMI answers (G-B and the aggregate-output question), portal documentation review. In parallel: synthetic simulation passes (core extension, shared-shortcut set, larger-N set) and endpoint decision.
+Synthetic simulation stage nearly complete: interval procedure (P2 primary, P3 sensitivity), H2 primary endpoint (G_AURC), gate operating characteristic under review. Next: cohort-audit tooling and decision rules (local, pass or fail output only), then download and audit once the laptop safeguards are in place.
 
 ## Decisions (see research/decisions/research-decisions.md)
 Approved: DR-001 to DR-003, DR-005, DR-006, DR-009, DR-010 (instruction), DR-011 to DR-019, DR-021.
-Adopted under delegated authority, reversible before the freeze: DR-020, DR-022 to DR-029, DR-032 (interim operating rules).
-Fact recorded: DR-031 (access approved).
-Proposed, awaiting approval: DR-030 (H2 primary endpoint G_aurc); contents of the PPMI Data Governance and Publication Addendum.
-Unresolved: DR-004 (dataset confirmed available, cohort unknown), DR-007 (feasibility, go or no-go at the cohort audit), ensemble size and architecture, value of R, all [SIM] parameters, final interval procedure, H2 operating point.
+Stated by Bernard: DR-033a (Colab for training), DR-034 (no public weights), DR-043 (independent research; no institutional inquiry), DR-044 (no further inquiries).
+Delegated and recorded in his name, reversible before the freeze: DR-020, DR-022 to DR-029, DR-032, DR-035 to DR-042.
+Unresolved: DR-004 (dataset available, cohort unknown), DR-007 (feasibility, go or no-go at the cohort audit), ensemble size and architecture, value of R, gate level and delta, all remaining [SIM] parameters.
 
 ## Outstanding
-- G-B, G-C, G-D as above; written PPMI answers; institutional determination.
+- Safeguard before any download: full-disk encryption on the laptop.
+- Storage plan (about 15 GB free on the Windows drive): compact derived arrays and streaming.
 - Full texts of three closest competitors; publication status of one cited study.
 
 ## Known risks
-- Weak held-out-site signal; few sites; power limited at N of 400 to 800 in synthetic runs; CPU-only laptop with cloud use unconfirmed; 15 GB free disk.
+- Weak held-out-site signal; few sites; the gate at a one-sided 95% level is too strict at N about 800; Holm power for H3 is low even when the effect is large; Colab compliance with the DUA was not established by documentation review.
 
 ## Next milestone
-Cohort-audit specification and decision rules, applied locally after G-C. No data download until then.
+Gate and D3 decisions from the diagnostics; cohort-audit specification; compute benchmark on synthetic tensors.
