@@ -1,0 +1,17 @@
+{
+  "_note": "Thresholds fixed before any data were seen (provisional; derived from synthetic simulation). Column names and labels marked FILL are completed by the investigator from the file headers. Contains no participant data.",
+  "sources": {
+    "status": {"path": "private/ppmi/FILL_status_file.csv", "id": "FILL", "group": "FILL", "sex": null, "age": null},
+    "site": {"path": "private/ppmi/FILL_site_file.csv", "id": "FILL", "site": "FILL"},
+    "imaging": {"path": "private/ppmi/FILL_imaging_search_results.csv", "id": "FILL", "visit": "FILL", "description": "FILL"}
+  },
+  "group_labels": {"PD": ["FILL"], "HC": ["FILL"]},
+  "baseline_visit_values": ["FILL"],
+  "t1_regex": "MPRAGE|T1",
+  "thresholds": {
+    "min_sites": 10, "min_site_n": 20, "min_site_dx": 5, "min_participants": 300,
+    "K": 5, "min_group_n": 40, "min_group_dx": 10, "min_group_pd_fraction": 0.15,
+    "min_imaging_fraction": 0.90, "max_missing_site": 0.05, "max_missing_age_sex": 0.10,
+    "pd_fraction_range": [0.25, 0.75]
+  }
+}

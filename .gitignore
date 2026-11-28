@@ -38,3 +38,6 @@ mlruns/
 # --- Simulation outputs (large, reproducible from seeds and configuration; summaries are committed separately) ---
 experiments/results/*.csv
 experiments/results/*.log
+
+# --- Private working folder: PPMI metadata, audit details, site profile (never committed) ---
+private/

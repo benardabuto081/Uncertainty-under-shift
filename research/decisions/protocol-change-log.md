@@ -21,3 +21,7 @@
 - H2 primary estimand changed from G(0.8) to area-based capture G_AURC (see DR-040). G(0.8) and G(0.5) are secondary. Reason: precision and sign detection in synthetic data. Hypothesis direction, Holm family and two-sided testing are unchanged.
 - Interval procedure for primary inference set to P2 with P3 as sensitivity (DR-039).
 - Gate level and delta to be set at the cohort-informed stage (DR-041).
+
+## Change log entry (synthetic stage; no real data inspected)
+- Gate lower-bound level changed from 95% to a provisional 90% (one-sided 10%), delta provisional 0.05, to be set at the cohort-informed stage (DR-045).
+- Cohort audit thresholds R1 to R6 fixed before data and committed (DR-047).
