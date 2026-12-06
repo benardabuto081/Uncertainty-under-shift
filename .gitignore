@@ -41,3 +41,6 @@ experiments/results/*.log
 
 # --- Private working folder: PPMI metadata, audit details, site profile (never committed) ---
 private/
+
+# --- Private working folder: PPMI metadata, audit details, site profile (never committed) ---
+private/
