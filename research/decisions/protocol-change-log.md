@@ -25,3 +25,7 @@
 ## Change log entry (synthetic stage; no real data inspected)
 - Gate lower-bound level changed from 95% to a provisional 90% (one-sided 10%), delta provisional 0.05, to be set at the cohort-informed stage (DR-045).
 - Cohort audit thresholds R1 to R6 fixed before data and committed (DR-047).
+
+## Change log entry (synthetic stage; no real data inspected)
+- Gate lower-bound level changed from 95% to a provisional 90% (one-sided 10%), delta provisional 0.05, to be set at the cohort-informed stage (DR-045).
+- Cohort audit thresholds R1 to R6 fixed before data and committed (DR-047).
